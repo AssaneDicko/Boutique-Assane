@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Mode 2025</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- HEADER -->
+    <header class="bg-black text-white p-5 flex justify-between items-center shadow-lg sticky top-0 z-50">
+        <h1 class="text-2xl font-bold tracking-wide">Boutique Mode</h1>
+        <nav class="space-x-6">
+            <a href="#" class="hover:text-gray-300">Accueil</a>
+            <a href="#shop" class="hover:text-gray-300">Boutique</a>
+            <button id="openCart" class="relative">
+                <i class="fa-solid fa-cart-shopping text-xl"></i>
+                <span id="count"
+                      class="absolute -top-2 -right-3 bg-red-600 text-white text-xs px-2 rounded-full">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="h-[70vh] bg-cover bg-center flex flex-col justify-center items-center text-gray-600"
+             style="background-image:url('https://images.unsplash.com/photo-1521334884684-d80222895322')">
+        <h2 class="text-5xl font-bold drop-shadow-lg">Nouvelle Collection 2025</h2>
+        <h2 class="mt-4 text-xl drop-shadow-lg">Découvrez les dernières tendances mode</h2>
+        <a href="#shop"
+           class="mt-6 bg-red-600 px-6 py-3 rounded-lg text-white text-lg hover:bg-red-700 transition">
+            Voir les produits
+        </a>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" class="py-16 px-6">
+        <h2 class="text-4xl font-bold text-center mb-12">Nos Produits</h2>
+
+        <div class="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+
+            <!-- PRODUCT 1 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:-translate-y-2 transition">
+                <img src="https://images.unsplash.com/photo-1543076447-215ad9ba6923"
+                     class="w-full h-64 object-cover">
+                <div class="p-5">
+                    <h3 class="text-xl font-semibold">T-shirt Premium</h3>
+                    <p class="text-gray-600 mt-2">19 €</p>
+                    <button onclick="addToCart('T-shirt Premium', 19)"
+                            class="mt-4 w-full bg-black text-white py-2 rounded hover:bg-gray-800">
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:-translate-y-2 transition">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+                     class="w-full h-64 object-cover">
+                <div class="p-5">
+                    <h3 class="text-xl font-semibold">Robe Élégante</h3>
+                    <p class="text-gray-600 mt-2">39 €</p>
+                    <button onclick="addToCart('Robe Élégante', 39)"
+                            class="mt-4 w-full bg-black text-white py-2 rounded hover:bg-gray-800">
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 3 -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:-translate-y-2 transition">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+                     class="w-full h-64 object-cover">
+                <div class="p-5">
+                    <h3 class="text-xl font-semibold">Pantalon Slim</h3>
+                    <p class="text-gray-600 mt-2">29 €</p>
+                    <button onclick="addToCart('Robe Élégante', 40)"
+                            class="mt-4 w-full bg-black text-white py-2 rounded hover:bg-gray-800">
+                        Ajouter au panier
+        
+                    
+</button>
+
+
+
+
+                </div>
+            </div>
+
+        </div>
+        <button id="orderButton"
+        class="mt-6 w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700">
+    Passer la commande
+</button>
+    </section>
+
+    <!-- CART MODAL -->
+    <div id="cartModal"
+         class="hidden fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+
+        <div class="bg-white w-96 p-6 rounded-xl shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">Votre Panier</h2>
+                <button id="closeCart" class="text-xl">&times;</button>
+            </div>
+
+            <ul id="cartList" class="space-y-2"></ul>
+
+            <h3 class="text-xl font-semibold mt-4">Total : <span id="total">0</span> €</h3>
+
+            <button class="mt-6 w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700">
+                Passer la commande
+            </button>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
